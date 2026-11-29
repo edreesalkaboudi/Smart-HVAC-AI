@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Smart HVAC AI</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="app-container">
+
+
+    <!-- ================================================= -->
+    <!-- HEADER -->
+    <!-- ================================================= -->
+
+    <header class="header">
+
+        <div>
+
+            <h1>
+                Smart HVAC AI
+            </h1>
+
+            <p>
+                Multi-Zone Intelligent Temperature Control
+            </p>
+
+        </div>
+
+
+        <div class="system-status">
+
+            <span class="status-dot"></span>
+
+            <span id="systemStatus">
+                SYSTEM READY
+            </span>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================================================= -->
+    <!-- DASHBOARD STATISTICS -->
+    <!-- ================================================= -->
+
+    <section class="dashboard-stats">
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                🏢
+            </div>
+
+            <div>
+
+                <span>
+                    Total Zones
+                </span>
+
+                <strong id="totalZones">
+                    6
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="stat-card heating-stat">
+
+            <div class="stat-icon">
+                🔥
+            </div>
+
+            <div>
+
+                <span>
+                    Heating
+                </span>
+
+                <strong id="heatingCount">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="stat-card cooling-stat">
+
+            <div class="stat-icon">
+                ❄️
+            </div>
+
+            <div>
+
+                <span>
+                    Cooling
+                </span>
+
+                <strong id="coolingCount">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="stat-card off-stat">
+
+            <div class="stat-icon">
+                🟢
+            </div>
+
+            <div>
+
+                <span>
+                    OFF
+                </span>
+
+                <strong id="offCount">
+                    6
+                </strong>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- CONTROL PANEL -->
+    <!-- ================================================= -->
+
+    <section class="control-panel">
+
+        <div>
+
+            <h2>
+                AI Control Center
+            </h2>
+
+            <p>
+                Configure each storage zone
+            </p>
+
+        </div>
+
+
+        <button
+            id="startBtn"
+            class="start-button"
+        >
+
+            ▶ START AI AGENT
+
+        </button>
+
+
+        <button
+            id="stopBtn"
+            class="stop-button"
+            disabled
+        >
+
+            ■ STOP SYSTEM
+
+        </button>
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- ZONES -->
+    <!-- ================================================= -->
+
+    <main id="zonesContainer" class="zones-grid">
+
+    </main>
+
+
+
+    <!-- ================================================= -->
+    <!-- CUSTOM ZONE (Manual Input for Testing) -->
+    <!-- ================================================= -->
+
+    <section class="custom-zone-section">
+
+        <div class="custom-zone-header">
+
+            <h2>
+                🧪 Custom Zone - اختبار منتج جديد
+            </h2>
+
+            <p>
+                أدخل بيانات منتج جديد غير موجود في القائمة، وشاهد قرار الذكاء الاصطناعي
+            </p>
+
+        </div>
+
+
+        <div class="custom-zone-body">
+
+
+            <!-- Product Name -->
+            <div class="custom-field">
+
+                <label>
+                    اسم المنتج
+                </label>
+
+                <input
+                    type="text"
+                    id="customProduct"
+                    placeholder="مثال: لحوم مجمدة"
+                    value="لحوم مجمدة"
+                >
+
+            </div>
+
+
+            <!-- Min Temp -->
+            <div class="custom-field">
+
+                <label>
+                    الحد الأدنى Min (°C)
+                </label>
+
+                <input
+                    type="number"
+                    id="customMin"
+                    step="0.5"
+                    value="-5"
+                >
+
+            </div>
+
+
+            <!-- Max Temp -->
+            <div class="custom-field">
+
+                <label>
+                    الحد الأقصى Max (°C)
+                </label>
+
+                <input
+                    type="number"
+                    id="customMax"
+                    step="0.5"
+                    value="5"
+                >
+
+            </div>
+
+
+            <!-- Current Temperature Display (Simulated) -->
+            <div class="custom-field">
+
+                <label>
+                    الحرارة الحالية (محاكاة)
+                </label>
+
+                <div
+                    class="custom-temp-display"
+                    id="customCurrentDisplay"
+                >
+                    --
+                </div>
+
+            </div>
+
+
+            <!-- Buttons -->
+            <div class="custom-buttons">
+
+                <button
+                    id="customStartBtn"
+                    class="custom-predict-button"
+                >
+                    ▶ Start
+                </button>
+
+                <button
+                    id="customStopBtn"
+                    class="custom-stop-button"
+                    disabled
+                >
+                    ■ Stop
+                </button>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- Result Display -->
+
+        <div
+            class="custom-result"
+            id="customResult"
+            style="display:none;"
+        >
+
+            <div class="custom-result-label">
+                AI Decision:
+            </div>
+
+            <div
+                class="custom-result-value"
+                id="customResultValue"
+            >
+                -
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- FOOTER -->
+    <!-- ================================================= -->
+
+    <footer>
+
+        <p>
+            Smart HVAC AI • Random Forest Intelligent Agent
+        </p>
+
+    </footer>
+
+
+</div>
+
+
+<script
+    src="{{ url_for('static', filename='script.js') }}"
+></script>
+
+
+</body>
+
+</html>

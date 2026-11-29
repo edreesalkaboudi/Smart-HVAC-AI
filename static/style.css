@@ -1,0 +1,1067 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #07111f,
+            #0d1b2f,
+            #10243b
+        );
+
+    color: white;
+
+    min-height: 100vh;
+}
+
+
+.app-container {
+
+    width: 94%;
+
+    max-width: 1400px;
+
+    margin: auto;
+
+    padding: 35px 0;
+}
+
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 30px;
+}
+
+
+.header h1 {
+
+    font-size: 40px;
+
+    margin-bottom: 8px;
+}
+
+
+.header p {
+
+    color: #9fb0c5;
+
+    font-size: 16px;
+}
+
+
+.system-status {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    background: rgba(255,255,255,0.07);
+
+    padding: 12px 18px;
+
+    border-radius: 30px;
+
+    font-size: 13px;
+
+    font-weight: bold;
+}
+
+
+.status-dot {
+
+    width: 10px;
+
+    height: 10px;
+
+    border-radius: 50%;
+
+    background: #4ade80;
+
+    box-shadow:
+        0 0 10px #4ade80;
+}
+
+
+
+/* =====================================================
+   STATISTICS
+===================================================== */
+
+.dashboard-stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 25px;
+}
+
+
+.stat-card {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    background:
+        rgba(255,255,255,0.07);
+
+    border:
+        1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(10px);
+}
+
+
+.stat-icon {
+
+    font-size: 30px;
+}
+
+
+.stat-card span {
+
+    display: block;
+
+    color: #9fb0c5;
+
+    font-size: 13px;
+
+    margin-bottom: 5px;
+}
+
+
+.stat-card strong {
+
+    font-size: 28px;
+}
+
+
+
+/* =====================================================
+   CONTROL PANEL
+===================================================== */
+
+.control-panel {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+
+    padding: 22px;
+
+    border-radius: 15px;
+
+    background:
+        rgba(255,255,255,0.06);
+
+    border:
+        1px solid rgba(255,255,255,0.08);
+}
+
+
+.control-panel div {
+
+    flex: 1;
+}
+
+
+.control-panel h2 {
+
+    margin-bottom: 5px;
+}
+
+
+.control-panel p {
+
+    color: #8ea2ba;
+}
+
+
+button {
+
+    border: none;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    border-radius: 10px;
+
+    padding: 14px 22px;
+
+    font-size: 14px;
+}
+
+
+.start-button {
+
+    background: #22c55e;
+
+    color: white;
+
+    box-shadow:
+        0 0 20px rgba(34,197,94,0.3);
+}
+
+
+.start-button:hover {
+
+    transform: translateY(-2px);
+}
+
+
+.stop-button {
+
+    background: #ef4444;
+
+    color: white;
+
+    box-shadow:
+        0 0 20px rgba(239,68,68,0.25);
+}
+
+
+button:disabled {
+
+    opacity: 0.4;
+
+    cursor: not-allowed;
+}
+
+
+
+/* =====================================================
+   ZONES GRID
+===================================================== */
+
+.zones-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 22px;
+}
+
+
+
+/* =====================================================
+   ZONE CARD
+===================================================== */
+
+.zone-card {
+
+    background:
+        rgba(255,255,255,0.07);
+
+    border:
+        1px solid rgba(255,255,255,0.1);
+
+    border-radius: 20px;
+
+    padding: 24px;
+
+    backdrop-filter: blur(12px);
+
+    transition:
+        0.3s;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+.zone-card:hover {
+
+    transform: translateY(-5px);
+
+    border-color:
+        rgba(255,255,255,0.25);
+}
+
+
+.zone-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 18px;
+}
+
+
+.zone-title {
+
+    font-size: 20px;
+
+    font-weight: bold;
+}
+
+
+.zone-number {
+
+    color: #8094ac;
+
+    font-size: 12px;
+}
+
+
+
+/* =====================================================
+   PRODUCT
+===================================================== */
+
+.product-select {
+
+    width: 100%;
+
+    padding: 11px;
+
+    border-radius: 9px;
+
+    border: 1px solid #33465e;
+
+    background: #101e30;
+
+    color: white;
+
+    font-size: 14px;
+
+    margin-bottom: 15px;
+}
+
+
+.product-range {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    color: #9fb0c5;
+
+    font-size: 12px;
+
+    margin-bottom: 15px;
+}
+
+
+
+/* =====================================================
+   TEMPERATURE
+===================================================== */
+
+.temperature-box {
+
+    text-align: center;
+
+    padding: 20px 10px;
+
+    border-radius: 15px;
+
+    background:
+        rgba(0,0,0,0.18);
+
+    margin-bottom: 18px;
+}
+
+
+.temperature {
+
+    font-size: 46px;
+
+    font-weight: bold;
+
+    margin-top: 5px;
+}
+
+
+.temp-label {
+
+    color: #8fa3ba;
+
+    font-size: 12px;
+}
+
+
+
+/* =====================================================
+   HVAC DEVICE
+===================================================== */
+
+.hvac-device {
+
+    height: 130px;
+
+    border-radius: 15px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 15px;
+
+    background:
+        rgba(0,0,0,0.2);
+}
+
+
+.device-icon {
+
+    font-size: 50px;
+
+    transition: 0.3s;
+}
+
+
+.device-name {
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+}
+
+
+
+/* =====================================================
+   HEATING
+===================================================== */
+
+.zone-card.heating {
+
+    border:
+        1px solid #f97316;
+
+    box-shadow:
+        0 0 25px rgba(249,115,22,0.12);
+}
+
+
+.zone-card.heating .hvac-device {
+
+    background:
+        rgba(249,115,22,0.12);
+}
+
+
+.zone-card.heating .device-icon {
+
+    filter:
+        drop-shadow(
+            0 0 12px #f97316
+        );
+
+    animation:
+        firePulse 1s infinite alternate;
+}
+
+
+@keyframes firePulse {
+
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.12);
+    }
+}
+
+
+
+/* =====================================================
+   COOLING
+===================================================== */
+
+.zone-card.cooling {
+
+    border:
+        1px solid #38bdf8;
+
+    box-shadow:
+        0 0 25px rgba(56,189,248,0.12);
+}
+
+
+.zone-card.cooling .hvac-device {
+
+    background:
+        rgba(56,189,248,0.12);
+}
+
+
+.zone-card.cooling .device-icon {
+
+    filter:
+        drop-shadow(
+            0 0 12px #38bdf8
+        );
+
+    animation:
+        snowPulse 1.5s infinite alternate;
+}
+
+
+@keyframes snowPulse {
+
+    from {
+        transform: rotate(-5deg) scale(1);
+    }
+
+    to {
+        transform: rotate(5deg) scale(1.1);
+    }
+}
+
+
+
+/* =====================================================
+   OFF
+===================================================== */
+
+.zone-card.off {
+
+    border:
+        1px solid #4ade80;
+}
+
+
+.zone-card.off .hvac-device {
+
+    background:
+        rgba(74,222,128,0.07);
+}
+
+
+.zone-card.off .device-icon {
+
+    opacity: 0.75;
+}
+
+
+
+/* =====================================================
+   ACTION
+===================================================== */
+
+.action-status {
+
+    text-align: center;
+
+    padding: 10px;
+
+    border-radius: 9px;
+
+    font-weight: bold;
+
+    font-size: 14px;
+}
+
+
+.action-heating {
+
+    background:
+        rgba(249,115,22,0.12);
+
+    color: #fb923c;
+}
+
+
+.action-cooling {
+
+    background:
+        rgba(56,189,248,0.12);
+
+    color: #38bdf8;
+}
+
+
+.action-off {
+
+    background:
+        rgba(74,222,128,0.12);
+
+    color: #4ade80;
+}
+
+
+
+/* =====================================================
+   AI INDICATOR
+===================================================== */
+
+.agent-indicator {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 7px;
+
+    margin-top: 14px;
+
+    color: #8296ad;
+
+    font-size: 11px;
+}
+
+
+.agent-dot {
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #64748b;
+}
+
+
+.zone-card.active .agent-dot {
+
+    background: #4ade80;
+
+    box-shadow:
+        0 0 8px #4ade80;
+
+    animation:
+        agentPulse 1s infinite;
+}
+
+
+@keyframes agentPulse {
+
+    0% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.4;
+    }
+}
+
+
+
+/* =====================================================
+   CUSTOM ZONE SECTION
+===================================================== */
+
+.custom-zone-section {
+
+    margin-top: 35px;
+
+    padding: 28px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(139,92,246,0.08),
+            rgba(59,130,246,0.08)
+        );
+
+    border:
+        1px solid rgba(139,92,246,0.3);
+
+    border-radius: 20px;
+
+    backdrop-filter: blur(12px);
+}
+
+
+.custom-zone-header {
+
+    margin-bottom: 22px;
+
+    text-align: center;
+}
+
+
+.custom-zone-header h2 {
+
+    font-size: 24px;
+
+    margin-bottom: 8px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #a78bfa,
+            #60a5fa
+        );
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+
+.custom-zone-header p {
+
+    color: #9fb0c5;
+
+    font-size: 14px;
+}
+
+
+.custom-zone-body {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 15px;
+
+    align-items: end;
+}
+
+
+.custom-field {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+}
+
+
+.custom-field label {
+
+    color: #9fb0c5;
+
+    font-size: 12px;
+
+    font-weight: bold;
+}
+
+
+.custom-field input {
+
+    padding: 11px;
+
+    border-radius: 9px;
+
+    border: 1px solid #33465e;
+
+    background: #101e30;
+
+    color: white;
+
+    font-size: 14px;
+}
+
+
+.custom-field input:focus {
+
+    outline: none;
+
+    border-color: #a78bfa;
+
+    box-shadow:
+        0 0 12px rgba(167,139,250,0.3);
+}
+
+
+.custom-temp-display {
+
+    padding: 11px;
+
+    border-radius: 9px;
+
+    border: 1px solid #33465e;
+
+    background: rgba(0,0,0,0.3);
+
+    color: #60a5fa;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    text-align: center;
+
+    min-height: 42px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+.custom-buttons {
+
+    display: flex;
+
+    gap: 10px;
+}
+
+
+.custom-predict-button {
+
+    flex: 1;
+
+    background:
+        linear-gradient(
+            135deg,
+            #8b5cf6,
+            #3b82f6
+        );
+
+    color: white;
+
+    padding: 13px 20px;
+
+    border-radius: 10px;
+
+    font-weight: bold;
+
+    box-shadow:
+        0 0 20px rgba(139,92,246,0.35);
+
+    transition: 0.3s;
+}
+
+
+.custom-predict-button:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 30px rgba(139,92,246,0.55);
+}
+
+
+.custom-stop-button {
+
+    flex: 1;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ef4444,
+            #dc2626
+        );
+
+    color: white;
+
+    padding: 13px 20px;
+
+    border-radius: 10px;
+
+    font-weight: bold;
+
+    box-shadow:
+        0 0 20px rgba(239,68,68,0.35);
+}
+
+
+.custom-result {
+
+    margin-top: 22px;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    text-align: center;
+
+    background:
+        rgba(0,0,0,0.25);
+
+    border:
+        1px solid rgba(255,255,255,0.1);
+}
+
+
+.custom-result-label {
+
+    color: #9fb0c5;
+
+    font-size: 13px;
+
+    margin-bottom: 10px;
+}
+
+
+.custom-result-value {
+
+    font-size: 34px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+}
+
+
+.custom-result-value.heating {
+
+    color: #fb923c;
+
+    text-shadow:
+        0 0 20px rgba(251,146,60,0.6);
+}
+
+
+.custom-result-value.cooling {
+
+    color: #38bdf8;
+
+    text-shadow:
+        0 0 20px rgba(56,189,248,0.6);
+}
+
+
+.custom-result-value.off {
+
+    color: #4ade80;
+
+    text-shadow:
+        0 0 20px rgba(74,222,128,0.6);
+}
+
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+
+    text-align: center;
+
+    color: #61748a;
+
+    margin-top: 35px;
+
+    font-size: 12px;
+}
+
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .zones-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .dashboard-stats {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .custom-zone-body {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .zones-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-stats {
+
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 15px;
+    }
+
+    .control-panel {
+
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .temperature {
+
+        font-size: 38px;
+    }
+
+    .custom-zone-body {
+
+        grid-template-columns: 1fr;
+    }
+
+    .custom-buttons {
+
+        flex-direction: column;
+    }
+}
